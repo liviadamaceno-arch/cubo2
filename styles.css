@@ -1,0 +1,61 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f0f0f0;
+}
+
+.scene {
+  perspective: 1000px;
+}
+
+.cubo {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  transform-style: preserve-3d;
+  transform: rotateX(0deg) rotateY(0deg);
+  transition: transform 0.5s;
+}
+
+.face {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background-color: #fff;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+}
+
+.front { transform: rotateY(  0deg) translateZ(100px); }
+.back  { transform: rotateY(180deg) translateZ(100px); }
+.left  { transform: rotateY(-90deg) translateZ(100px); }
+.right { transform: rotateY( 90deg) translateZ(100px); }
+.top   { transform: rotateX( 90deg) translateZ(100px); }
+.bottom{ transform: rotateX(-90deg) translateZ(100px); }
+
+.cubinho {
+  width: 60px;
+  height: 60px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  margin: 1px;
+}
+
+body:hover .cubo {
+  animation: spin 10s infinite linear;
+}
+
+@keyframes spin {
+  0% { transform: rotateX(0deg) rotateY(0deg); }
+  50% { transform: rotateX(360deg) rotateY(360deg); }
+  100% { transform: rotateX(0deg) rotateY(0deg); }
+}
